@@ -8,7 +8,7 @@ The `groundwork-template` repository is generated, never edited by hand. On each
 2. **Mark it as a template.** In the new repository: **Settings > General**, tick **Template repository** **[verify menu path]**.
 3. **Create a token.** GitHub **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token** **[verify menu path]**.
    - Repository access: **Only select repositories**, then `groundwork-template` only.
-   - Permissions: **Contents: Read and write**. Nothing else.
+   - Permissions (Repositories tab): **Contents: Read and write** and **Workflows: Read and write**. Nothing else. Workflows is required because the template contains `.github/workflows/` files, and GitHub rejects a push that touches them without it.
    - Set an expiry and a calendar reminder to rotate it.
 4. **Store it.** In this repository: **Settings > Secrets and variables > Actions > New repository secret**. Name it `TEMPLATE_REPO_TOKEN` and paste the token.
 5. **Run the first sync.** **Actions > Sync template repo > Run workflow**, leave the version as `manual`. Then open `groundwork-template` and confirm it contains the project files, a README, and `.groundwork-init.json`.
@@ -23,4 +23,4 @@ The `groundwork-template` repository is generated, never edited by hand. On each
 - Sync commits carry `[skip ci]`. The template's workflows would fail there, because package names are still placeholders.
 - The sync replaces the whole repository contents, so a file removed from `template/` is removed from the template repository too.
 - Pushes use a plain `git push`. If someone edits the template repository directly, the next sync fails instead of overwriting their work; resolve it by hand.
-- Whether a fine-grained token works with the `x-access-token` username over HTTPS has not been confirmed against GitHub: check it in step 5 **[verify]**.
+- A fine-grained token works with the `x-access-token` username over HTTPS (confirmed on the first sync attempt, which failed only for the missing Workflows permission).
